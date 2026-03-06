@@ -32,9 +32,77 @@
       * {
         font-family: "Geist", sans-serif;
       }
+      body {
+        background: yellow;
+      }
     </style>
   </head>
   <body>
+    <header class="bg-white">
+      <div
+        class="navbar bg-base-100 shadow-sm flex justify-between items-center"
+      >
+        <div class="flex justify-between items-center">
+          <a class="btn btn-ghost bg-transparent border-0"
+            ><img class="w-10" src="assets/github-logo.png" alt=""
+          /></a>
+          <h1 class="font-semibold text-[#1F2937] text-xl md:text-2xl wrap-break-word">
+            Github Issues Tracker
+          </h1>
+        </div>
+        <div class="flex gap-2 pr-4">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search Issuse"
+            class="input input-bordered w-24 md:w-auto"
+          />
+          <button id="search-btn" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section
+        id="filter-container"
+        class="w-11/12 mx-auto bg-white mt-10 p-5 rounded-md shadow-xl"
+      >
+        <button class="btn btn-primary">All</button>
+        <button class="btn btn-outline">Closed</button>
+        <button class="btn btn-outline">Open</button>
+      </section>
+      <section
+        id="count-container"
+        class="flex justify-between items-center w-11/12 mx-auto p-5 bg-white shadow-xl rounded-md mt-5 gap-5"
+      >
+        <div class="left-side flex gap-4 items-center">
+          <div class="bg-[#ECE4FF]  rounded-full p-1 text-center">
+            <img class="max-w-10 max-h-10" src="assets/Aperture.png" alt="" />
+          </div>
+          <div>
+            <span
+              id="total-count"
+              class="text-black text-[#1F2937] font-semibold text-[20px]"
+              >50 Issues</span
+            >
+            <p class="text-base text-[#64748B]">
+              Track and manage your project issues
+            </p>
+          </div>
+        </div>
+
+        <div class="right-side flex justify-between items-center gap-4 flex-wrap">
+          <div class="flex gap-2">
+            <img src="assets/Open-Status.png" alt="" />
+            <p class="font-semibold text-base">Open</p>
+          </div>
+          <div class="flex gap-2">
+            <img src="assets/Closed- Status .png" alt="" />
+            <p class="font-semibold text-base">Closed</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <script src="script/script.js"></script>
   </body>
 </html>
