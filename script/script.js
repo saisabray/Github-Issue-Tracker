@@ -204,7 +204,6 @@ const displayInfo = (info) => {
     `;
   modalContainer.appendChild(div);
 };
-// Search
 
 // Search Issue
 const searchIssues = () => {
