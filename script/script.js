@@ -1,8 +1,4 @@
 const allCardContainer = document.getElementById("all-card-container");
-const buttons = document.querySelectorAll(".button");
-const allBtn = document.getElementById("allBtn");
-const openBtn = document.getElementById("openBtn");
-const closedBtn = document.getElementById("closedBtn");
 // Load All Issue
 const loadIssues = async () => {
   const url = "https://phi-lab-server.vercel.app/api/v1/lab/issues";
@@ -15,7 +11,6 @@ loadIssues();
 const displayIssues = (id) => {
   allCardContainer.innerHTML = "";
   id.forEach((issue) => {
-    const statusStyle = getStatus(issue.status);
     const card = document.createElement("div");
     card.className = `bg-white mt-4 rounded-md p-5 space-y-3 ${statusStyle.border} card`;
     card.innerHTML = `
@@ -43,17 +38,4 @@ const displayIssues = (id) => {
     `;
     allCardContainer.appendChild(card);
   });
-  updateCount();
-};
-const updateCount = () => {
-  totalCount.innerText = allCardContainer.children.length + " Issues";
-};
-const showActive = (id) => {
-  buttons.forEach((btn) => {
-    btn.classList.remove("btn-primary");
-    btn.classList.add("btn-outline");
-  });
-
-  id.classList.add("btn-primary");
-  id.classList.remove("btn-outline");
 };
