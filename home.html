@@ -32,9 +32,6 @@
       * {
         font-family: "Geist", sans-serif;
       }
-      body {
-        background: yellow;
-      }
     </style>
   </head>
   <body>
@@ -71,20 +68,20 @@
       </div>
     </header>
     <!-- Main SEction -->
-    <main class="bg-red-500">
+    <main">
       <!-- Filter Section -->
       <section
         id="filter-container"
-        class="w-10/12 mx-auto bg-white mt-10 p-5 rounded-md shadow-xl"
+        class="w-12/12 md:w-10/12 mx-auto bg-white mt-10 p-5 rounded-md shadow-xl"
       >
         <button id="allBtn" class="btn btn-primary button">All</button>
-        <button id="closedBtn" class="btn btn-outline button">Closed</button>
         <button id="openBtn" class="btn btn-outline button">Open</button>
+        <button id="closedBtn" class="btn btn-outline button">Closed</button>
       </section>
       <!-- Count Section -->
       <section
         id="count-container"
-        class="flex justify-between items-center w-10/12 mx-auto p-5 bg-white shadow-xl rounded-md mt-5 gap-5"
+        class="flex justify-between items-center w-12/12 md:w-10/12 mx-auto p-5 bg-white shadow-xl rounded-md mt-5 gap-5"
       >
         <div class="left-side flex gap-4 items-center">
           <div class="bg-[#ECE4FF] rounded-full p-1 text-center">
@@ -119,7 +116,7 @@
       <!-- Card Container -->
       <section
         id="card-container"
-        class="w-10/12 mx-auto p-5 md:p-10 bg-gray-200 min-h-[500px]"
+        class="w-12/12 md:w-10/12 mx-auto p-5 md:p-10 bg-gray-200"
       >
         <!-- All card container -->
         <div

@@ -154,17 +154,19 @@ const getStatus = (status) => {
 // modalContainer
 
 const loadInfo = async (id) => {
+  showLoader();
   const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`;
   const res = await fetch(url);
   const data = await res.json();
   displayInfo(data.data);
+  hideLoader();
 };
 const displayInfo = (info) => {
   console.log(info);
   modalContainer.innerHTML = "";
 
   const div = document.createElement("div");
-  div.className = "space-y-5 p-10";
+  div.className = "space-y-5 p-3 md:p-10";
   div.innerHTML = `
     <h2 id="modal-title" class="font-bold text-2xl text-[#1F2937]">${info.title}</h2>
           <div class="flex items-center gap-2">
