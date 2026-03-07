@@ -126,6 +126,27 @@
           id="all-card-container"
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
         ></div>
+        <!-- loader -->
+        <div
+          id="loader"
+          class="hidden flex justify-center items-center h-[60vh] w-full"
+        >
+          <span class="loading loading-dots loading-xl"></span>
+        </div>
+      </section>
+
+      <!-- modal -->
+      <section>
+        <dialog id="word_modal" class="modal">
+          <div class="modal-box">
+            <div id="modal-container"></div>
+            <div class="modal-action">
+              <form method="dialog">
+                <button class="btn btn-primary">Close</button>
+              </form>
+            </div>
+          </div>
+        </dialog>
       </section>
     </main>
 
