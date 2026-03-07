@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Github issue Tracker</title>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind+DaisyUi -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Style -->
+    <style>
+      * {
+        font-family: "Geist", sans-serif;
+      }
+      body {
+        background: yellow;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header class="bg-white">
+      <div
+        class="navbar bg-base-100 shadow-sm flex justify-between items-center"
+      >
+        <div class="flex justify-between items-center">
+          <a class="btn btn-ghost bg-transparent border-0"
+            ><img class="w-10" src="assets/github-logo.png" alt=""
+          /></a>
+          <h1
+            class="font-semibold text-[#1F2937] text-xl md:text-2xl wrap-break-word"
+          >
+            Github Issues Tracker
+          </h1>
+        </div>
+        <div class="flex gap-2 pr-4">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search Issuse"
+            class="input input-bordered w-24 md:w-auto"
+          />
+          <button
+            id="search-btn"
+            onclick="searchIssues()"
+            class="btn btn-primary"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main SEction -->
+    <main class="bg-red-500">
+      <!-- Filter Section -->
+      <section
+        id="filter-container"
+        class="w-10/12 mx-auto bg-white mt-10 p-5 rounded-md shadow-xl"
+      >
+        <button id="allBtn" class="btn btn-primary button">All</button>
+        <button id="closedBtn" class="btn btn-outline button">Closed</button>
+        <button id="openBtn" class="btn btn-outline button">Open</button>
+      </section>
+      <!-- Count Section -->
+      <section
+        id="count-container"
+        class="flex justify-between items-center w-10/12 mx-auto p-5 bg-white shadow-xl rounded-md mt-5 gap-5"
+      >
+        <div class="left-side flex gap-4 items-center">
+          <div class="bg-[#ECE4FF] rounded-full p-1 text-center">
+            <img class="max-w-10 max-h-10" src="assets/Aperture.png" alt="" />
+          </div>
+          <div>
+            <span
+              id="total-count"
+              class="text-black text-[#1F2937] font-semibold text-[20px]"
+              >50 Issues</span
+            >
+            <p class="text-base text-[#64748B]">
+              Track and manage your project issues
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="right-side flex justify-between items-center gap-4 flex-wrap"
+        >
+          <div class="flex gap-2">
+            <img src="assets/Open-Status.png" alt="" />
+            <p class="font-semibold text-base">Open</p>
+          </div>
+          <div class="flex gap-2">
+            <img src="assets/closed.png" alt="" />
+            <p class="font-semibold text-base">Closed</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Container -->
+      <section
+        id="card-container"
+        class="w-10/12 mx-auto p-5 md:p-10 bg-gray-200 min-h-[500px]"
+      >
+        <!-- All card container -->
+        <div
+          id="all-card-container"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+        ></div>
+        <!-- loader -->
+        <div
+          id="loader"
+          class="hidden flex justify-center items-center h-[60vh] w-full"
+        >
+          <span class="loading loading-dots loading-xl"></span>
+        </div>
+      </section>
+
+      <!-- modal -->
+      <section>
+        <dialog id="word_modal" class="modal">
+          <div class="modal-box">
+            <div id="modal-container"></div>
+            <div class="modal-action">
+              <form method="dialog">
+                <button class="btn btn-primary">Close</button>
+              </form>
+            </div>
+          </div>
+        </dialog>
+      </section>
+    </main>
+
+    <script src="script/script.js"></script>
+  </body>
+</html>
